@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Will You Be My Valentine? 💝</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  color: #ff4757;
+}
+
+.card {
+  background: white;
+  padding: 28px;
+  border-radius: 25px;
+  text-align: center;
+  max-width: 500px;
+  width: 90%;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+  animation: pop 0.6s ease;
+}
+
+@keyframes pop {
+  from { transform: scale(0.85); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+button {
+  margin: 8px;
+  padding: 12px 22px;
+  border: none;
+  border-radius: 25px;
+  background: #ff6b6b;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover { background: #ff8787; }
+
+input {
+  padding: 10px;
+  width: 80%;
+  border-radius: 20px;
+  border: 1px solid #ff6b6b;
+  text-align: center;
+  font-size: 16px;
+}
+
+.quote {
+  font-style: italic;
+  color: #ff6b6b;
+  margin: 10px 0;
+}
+
+.heart {
+  font-size: 40px;
+  animation: beat 1s infinite;
+}
+
+@keyframes beat {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+
+/* Floating hearts */
+.floating {
+  position: absolute;
+  font-size: 26px;
+  animation: float linear infinite;
+}
+
+@keyframes float {
+  from { transform: translateY(100vh); }
+  to { transform: translateY(-10vh); }
+}
+
+/* Fireworks */
+.firework {
+  position: absolute;
+  font-size: 26px;
+  animation: explode 1.4s ease-out forwards;
+}
+
+@keyframes explode {
+  0% { transform: scale(0.2); opacity: 1; }
+  100% { transform: scale(2.8) translate(var(--x), var(--y)); opacity: 0; }
+}
+
+/* Responsive 4-image layout */
+.four-images {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-auto-rows: auto;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.four-images img {
+  width: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+}
+
+.four-images img.big {
+  grid-column: span 2;
+  height: 200px;
+}
+
+.four-images img.small {
+  height: 120px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC -->
+<audio id="music" preload="auto" loop>
+  <source src="guru-gee.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card" id="card"></div>
+
+<script>
+const card = document.getElementById("card");
+const music = document.getElementById("music");
+let herName = "";
+
+/* Floating emojis */
+const emojis = ['❤️','💖','💝','💗','💓','🧸'];
+setInterval(() => {
+  const e = document.createElement("div");
+  e.className = "floating";
+  e.innerText = emojis[Math.floor(Math.random()*emojis.length)];
+  e.style.left = Math.random()*100 + "vw";
+  e.style.animationDuration = 12 + Math.random()*8 + "s";
+  document.body.appendChild(e);
+  setTimeout(() => e.remove(), 20000);
+}, 700);
+
+/* START */
+function start() {
+  card.innerHTML = `
+    <h2>Before we begin… 💌</h2>
+    <p class="quote">"Some names feel different when they belong to your heart."</p>
+    <input id="nameInput" placeholder="Type your name 💖">
+    <br><br>
+    <button onclick="saveName()">Continue</button>
+  `;
+}
+
+function saveName() {
+  herName = document.getElementById("nameInput").value || "Love";
+  q1();
+}
+
+/* QUESTIONS FLOW */
+function q1() {
+  card.innerHTML = `
+    <h1>Hey ${herName} 💖</h1>
+    <div class="four-images">
+      <img src="1.jpg" alt="collage1" class="big">
+      <img src="2.jpg" alt="collage2" class="big">
+      <img src="3.jpg" alt="selfie1" class="small">
+      <img src="4.jpg" alt="selfie2" class="small">
+    </div>
+    <p class="quote">"Some moments stay forever… especially the ones with you."</p>
+    <p>Do you like me?</p>
+    <button onclick="yes1()">Yes</button>
+    <button onclick="noReaction()">No</button>
+    <br><br>
+    <button onclick="playMusic()">🎵 Play Music</button>
+  `;
+}
+
+/* PLAY MUSIC BUTTON */
+function playMusic() {
+  music.volume = 0.6;
+  music.play().catch(()=>{});
+  alert("Music started! 🎶");
+}
+
+function yes1() {
+  music.volume = 0.6;
+  music.play().catch(()=>{});
+  card.innerHTML = `
+    <p class="quote">"I didn’t plan on falling for you… but here we are."</p>
+    <p>I don't like you, I love you! ❤️</p>
+    <p>When did you realize this?</p>
+    <button onclick="q2()">From the start ❤️</button>
+    <button onclick="q2()">Slowly… then all at once 😌</button>
+  `;
+}
+
+function q2() {
+  card.innerHTML = `
+    <p class="quote">"Loving you feels easy… like breathing."</p>
+    <p>How much do you love me?</p>
+    <button onclick="countdown()">More than words 😍</button>
+    <button onclick="countdown()">Enough to choose you every day 💕</button>
+  `;
+}
+
+function countdown() {
+  let count = 3;
+  card.innerHTML = `
+    <p class="quote">"Every heartbeat leads me to you."</p>
+    <div class="heart">❤️</div>
+    <h2 id="count">${count}</h2>
+  `;
+
+  const timer = setInterval(() => {
+    count--;
+    document.getElementById("count").innerText = count;
+    if (count === 0) {
+      clearInterval(timer);
+      q3();
+    }
+  }, 1000);
+}
+
+function q3() {
+  card.innerHTML = `
+    <p class="quote">"If I had one choice… it would always be you."</p>
+    <h2>Will you be my Valentine?</h2>
+    <button onclick="finalYes()">Yes!</button>
+    <button onclick="noReaction()">No</button>
+  `;
+}
+
+function finalYes() {
+  fireworkBlast();
+
+  setTimeout(() => {
+    card.innerHTML = `
+      <h2>Yay! I'm the luckiest person 💞</h2>
+      <p class="quote">
+        "${herName}, loving you is my favorite thing.
+        You make ordinary days feel special, and my world feels better with you in it.
+        This isn’t just Valentine’s — it’s me choosing you, again and again."
+      </p>
+      <p>📸 Take a screenshot & send me this 😏</p>
+      <p>💖🤗💝💋❤️💕</p>
+      <strong>Happy Valentine’s Day 💘</strong>
+    `;
+  }, 1600);
+}
+
+function fireworkBlast() {
+  const sparks = ['🎆','🎇','✨','💥'];
+  for (let i = 0; i < 45; i++) {
+    const f = document.createElement("div");
+    f.className = "firework";
+    f.innerText = sparks[Math.floor(Math.random()*sparks.length)];
+    f.style.left = "50vw";
+    f.style.top = "50vh";
+    f.style.setProperty("--x", (Math.random()-0.5)*500 + "px");
+    f.style.setProperty("--y", (Math.random()-0.5)*500 + "px");
+    document.body.appendChild(f);
+    setTimeout(() => f.remove(), 1400);
+  }
+}
+
+function noReaction() {
+  const reactions = [
+    "😢 That hurt… but my heart still waits.",
+    "🥺 Are you sure? Read that quote again.",
+    "😏 Nice try… you know the answer.",
+    "💔 That button doesn’t work on love."
+  ];
+  alert(reactions[Math.floor(Math.random()*reactions.length)]);
+}
+
+start();
+</script>
+
+</body>
+</html>
